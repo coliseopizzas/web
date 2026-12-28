@@ -13,3 +13,6 @@
     else if (h.includes('instagram.com')) window.dataLayer.push({ event: 'instagram_click', pagina: location.pathname });
   });
 }
+
+// En celular, las listas de pizzas de cada pack parten cerradas
+if (window.matchMedia('(max-width:760px)').matches) document.querySelectorAll('.pk details').forEach(d => d.removeAttribute('open'));
