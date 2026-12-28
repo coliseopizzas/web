@@ -17,28 +17,29 @@
 // En celular, las listas de pizzas de cada pack parten cerradas
 if (window.matchMedia('(max-width:760px)').matches) document.querySelectorAll('.pk details').forEach(d => d.removeAttribute('open'));
 
-// Carrusel de mensajes: avanza solo cada 6,5 s; se detiene al tocarlo, al pasar el mouse o con el teclado
+// Carrusel de mensajes: se desplaza solo, de forma continua. Se pausa al pasar el mouse o al tocarlo,
+// se puede deslizar con el dedo y retoma a los 2,5 s. Sin movimiento si el sistema pide reducir animaciones.
 document.querySelectorAll('.carousel').forEach(car => {
-  const track = car.querySelector('.track'), slides = [...track.children], dots = [...car.querySelectorAll('.dots button')];
-  let i = 0, timer = null, stopped = false;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const go = n => { i = (n + slides.length) % slides.length; track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: reduce ? 'auto' : 'smooth' }); };
-  const mark = () => {
-    const x = track.scrollLeft; let best = 0;
-    slides.forEach((s, k) => { if (Math.abs(s.offsetLeft - track.offsetLeft - x) < Math.abs(slides[best].offsetLeft - track.offsetLeft - x)) best = k; });
-    i = best; dots.forEach((d, k) => d.setAttribute('aria-current', k === best ? 'true' : 'false'));
+  const track = car.querySelector('.track');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const SPEED = 32; // píxeles por segundo
+  let pos = 0, last = null, paused = false, visible = false, resumeT = null;
+  const half = () => track.scrollWidth / 2;
+  const hold = () => { paused = true; clearTimeout(resumeT); };
+  const release = (ms = 2500) => { clearTimeout(resumeT); resumeT = setTimeout(() => { pos = track.scrollLeft; paused = false; }, ms); };
+  car.addEventListener('mouseenter', hold); car.addEventListener('mouseleave', () => release(300));
+  track.addEventListener('touchstart', hold, { passive: true }); track.addEventListener('touchend', () => release(), { passive: true });
+  track.addEventListener('wheel', () => { hold(); release(); }, { passive: true });
+  track.addEventListener('focusin', hold); track.addEventListener('focusout', () => release(300));
+  track.addEventListener('scroll', () => { if (paused) { if (track.scrollLeft >= half()) track.scrollLeft -= half(); pos = track.scrollLeft; } }, { passive: true });
+  new IntersectionObserver(es => es.forEach(en => { visible = en.isIntersecting; }), { threshold: 0.1 }).observe(car);
+  const step = t => {
+    if (last !== null && visible && !paused) {
+      pos += SPEED * Math.min(t - last, 50) / 1000;
+      if (pos >= half()) pos -= half();
+      track.scrollLeft = pos;
+    }
+    last = t; requestAnimationFrame(step);
   };
-  const lastStart = () => { const max = track.scrollWidth - track.clientWidth; return slides.findIndex(s => s.offsetLeft - track.offsetLeft >= max - 4); };
-  const next = () => { const end = lastStart(); go(end >= 0 && i >= end ? 0 : i + 1); };
-  const start = () => { if (!stopped && !reduce && !timer) timer = setInterval(next, 6500); };
-  const pause = () => { clearInterval(timer); timer = null; };
-  const stop = () => { stopped = true; pause(); };
-  track.addEventListener('scroll', () => { clearTimeout(track._t); track._t = setTimeout(mark, 80); }, { passive: true });
-  ['touchstart', 'pointerdown', 'keydown'].forEach(ev => track.addEventListener(ev, stop, { passive: true }));
-  track.addEventListener('wheel', ev => { if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) stop(); }, { passive: true });
-  car.addEventListener('mouseenter', pause); car.addEventListener('mouseleave', start);
-  car.addEventListener('focusin', pause);
-  dots.forEach((d, k) => d.addEventListener('click', () => { stop(); go(k); }));
-  new IntersectionObserver(es => es.forEach(en => en.isIntersecting ? start() : pause()), { threshold: 0.3 }).observe(car);
-  mark();
+  requestAnimationFrame(step);
 });

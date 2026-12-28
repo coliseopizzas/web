@@ -35,17 +35,12 @@ PACKS = [
 # fotos de pizzas (archivo, nombre de la pizza)
 SHOTS = [("p-neron", "Nerón"), ("p-vespaciano", "Vespaciano"), ("p-tito", "Tito"), ("p-servio", "Servio"), ("p-cristiano", "Cristiano")]
 
-# Mensajes reales de clientes (WhatsApp, 2026; publicados en el post de Instagram "Lo que dicen nuestros clientes")
+# Mensajes reales de clientes por Instagram (texto, nombre como aparece). Faltan los nombres de los mensajes de WhatsApp de 2026.
 QUOTES = [
-    "Estuvo increíble. Exquisitas las pizzas y excelente servicio. De verdad se pasaron. Le di el dato a varias mamás que me preguntaron.",
-    "Excelente todo ayer. Increíbles las pizzas, muy ricas, y el servicio de lujo. Dejaron todo impecable y no pararon de salir pizzas. Súper recomendado.",
-    "¡La gente lo gozó! Me pidieron demasiado el dato. Las pizzas estuvieron increíbles y el servicio, 1.000.000/100.",
-    "Muy agradecida de ustedes. El servicio fue excelente, 100% recomendado.",
-    "Salió todo genial el evento. Los chicos que llegaron, súper atentos, y entregaron un muy buen servicio.",
-    "Buenísimas las pizzas. Les pasé a todos el dato, ¡causaron sensación!",
-    "Muchísimas gracias. Un éxito: se acabaron todas las pizzas.",
-    "Muchas gracias por todo ayer. 10/10 las pizzas.",
-    "Esperamos verlos pronto en otro evento. ¡Hasta mi suegro quedó contento!",
+    ("Gracias por todo ayer, salieron increíbles. Los vamos a volver a contratar sin lugar a dudas.", "Francisco V."),
+    ("Se quedaron comentando después: buenísimas las pizzas. Discutieron mucho rato cómo hicieron para que las masas queden tan buenas.", "Beatriz"),
+    ("¡Espectaculares las pizzas! Muchas gracias.", "María S."),
+    ("Los conocí en una fiesta y me encantaron las pizzas. Deliciosas.", "Soledad B."),
 ]
 
 FAQ_ALL = [
@@ -191,10 +186,10 @@ def packs_html():
             f'<div class="center">{wbtn("Cotizar mi pack", MSG, "packs")}</div>')
 
 def quotes_html(qs):
-    slides = "".join(f'<figure class="q"><blockquote>“{e(q)}”</blockquote><figcaption>Cliente · 2026</figcaption></figure>' for q in qs)
-    dots = "".join(f'<button type="button" aria-label="Mensaje {i+1}"></button>' for i in range(len(qs)))
-    return (f'<div class="carousel" aria-roledescription="carrusel" aria-label="Mensajes de clientes">'
-            f'<div class="track" tabindex="0">{slides}</div><div class="dots">{dots}</div></div>')
+    one = lambda hidden: "".join(
+        f'<figure class="q"{" aria-hidden=true" if hidden else ""}><blockquote>“{e(q)}”</blockquote><figcaption>{e(n)}</figcaption></figure>' for q, n in qs)
+    return (f'<div class="carousel" aria-label="Mensajes de clientes">'
+            f'<div class="track" tabindex="0">{one(False)}{one(True)}</div></div>')
 
 def cta_html(msg=MSG):
     return f"""<section class="band dark cta" id="reserva"><div class="wrap">
@@ -226,7 +221,7 @@ home = head(home_title, home_desc, "/", [faq_ld(FAQ_ALL)]) + nav() + f"""
     <h1>Pizzas a la piedra, preparadas al momento en tu evento</h1>
     <p class="sub">Llevamos los hornos y el equipo a matrimonios, eventos de empresa y cumpleaños. Tus invitados reciben cada pizza recién salida del horno.</p>
     <div class="ctas">{wbtn("Cotizar por WhatsApp", MSG, "hero")}<a class="btn ghost" href="#menu">Ver packs y menú</a></div>
-    <ul class="facts"><li><b>+8</b> años en eventos</li><li><b>180</b> eventos en 2025 y 2026</li><li><b>+2.500</b> pizzas en 2026</li></ul>
+    <ul class="facts"><li><b>+8</b> años en eventos</li><li><b>+200</b> eventos en 2025 y 2026</li><li><b>+2.500</b> pizzas en 2026</li></ul>
   </div></div>
 </section>
 
@@ -254,7 +249,7 @@ home = head(home_title, home_desc, "/", [faq_ld(FAQ_ALL)]) + nav() + f"""
 <section class="band sand"><div class="wrap">
   <p class="eyebrow">Clientes</p>
   <h2>Lo que nos escriben después del evento</h2>
-  <p class="lead">Mensajes reales que recibimos por WhatsApp este año.</p>
+  <p class="lead">Mensajes reales que nos mandan nuestros clientes.</p>
   {quotes_html(QUOTES)}
 </div></section>
 
@@ -284,7 +279,7 @@ EVENTS = {
         intro="El bajón que tus invitados van a recordar: pizzas a la piedra hechas en el momento, justo cuando la fiesta está en su mejor punto.",
         why=["Cada pizza sale recién hecha, nunca recalentada.", "Nos instalamos en un rincón y trabajamos sin interrumpir la fiesta.", "Puedes sumar garzones que reparten por las mesas."],
         msg="Hola! Quiero cotizar el carrito de pizzas para mi matrimonio. Fecha: , comuna: , invitados: ",
-        faq=[0, 4, 3, 5], q=2),
+        faq=[0, 4, 3, 5], q=0),
     "empresas": dict(
         name="Eventos de empresa", img=("estacion2-800", 1352, 1078, [("estacion2-800", 800), ("estacion2-1400", 1352)]),
         alt="Estación de pizzas de Coliseo con ingredientes frescos y hornos a la piedra",
@@ -294,7 +289,7 @@ EVENTS = {
         intro="Fiestas de fin de año, aniversarios, jornadas de equipo o un after office. El horno en vivo se vuelve el punto de encuentro.",
         why=["Una experiencia, no solo comida: cocinamos frente a tu equipo.", "La cantidad de pizzas se ajusta a cuántas personas son.", "Emitimos boleta a nombre de la empresa."],
         msg="Hola! Quiero cotizar el carrito de pizzas para un evento de empresa. Fecha: , comuna: , personas: ",
-        faq=[0, 1, 2, 5], q=4),
+        faq=[0, 1, 2, 5], q=1),
     "cumpleanos": dict(
         name="Cumpleaños", img=("p-cristiano", 600, 600, None), dark=True,
         alt="Pizza Cristiano de huevo frito y tocino de Coliseo Pizzas",
@@ -304,7 +299,7 @@ EVENTS = {
         intro="Celebra en tu casa sin cocinar ni lavar. Llegamos con los hornos y preparamos pizzas recién hechas para tus invitados mientras tú disfrutas.",
         why=["Nos instalamos en el patio o la terraza.", "Desde la clásica de pepperoni hasta opciones premium y vegetarianas.", "Tú solo eliges el pack; del resto nos encargamos."],
         msg="Hola! Quiero cotizar el carrito de pizzas para un cumpleaños. Fecha: , comuna: , invitados: ",
-        faq=[0, 3, 1, 5], q=5),
+        faq=[0, 3, 1, 5], q=3),
 }
 for slug, d in EVENTS.items():
     faq = [FAQ_ALL[i] for i in d["faq"]]
