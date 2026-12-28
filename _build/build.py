@@ -35,7 +35,7 @@ PACKS = [
     ("Imperio", 3, "El menú completo: las 20 variedades."),
 ]
 # fotos de pizzas (archivo, nombre de la pizza)
-SHOTS = [("p-neron", "Nerón"), ("p-vespaciano", "Vespaciano"), ("p-tito", "Tito"), ("p-servio", "Servio")]
+SHOTS = [("p-romulo", "Rómulo"), ("p-neron", "Nerón"), ("p-vespaciano", "Vespaciano"), ("p-tito", "Tito"), ("p-servio", "Servio")]
 
 # Mensajes reales de clientes por Instagram (texto, nombre como aparece). Faltan los nombres de los mensajes de WhatsApp de 2026.
 QUOTES = [
@@ -44,6 +44,11 @@ QUOTES = [
     ("¡Espectaculares las pizzas! Muchas gracias.", "María S."),
     ("Los conocí en una fiesta y me encantaron las pizzas. Deliciosas.", "Soledad B."),
 ]
+
+# Empresas atendidas (confirmadas por Ricardo o por boletas/historias) y fotos de eventos
+CLIENTS = ["TVN", "Scotiabank", "Buk", "Universidad Católica", "Hotel W Santiago"]
+EVENT_PICS = [("e-tvnteam", "TVN", 900, 784), ("e-buk", "Buk · 100 pizzas en el MUT", 900, 536), ("e-w", "Hotel W Santiago", 450, 672),
+              ("e-night", "Evento nocturno", 750, 1013), ("e-duo", "Nuestro equipo", 705, 746), ("e-table", "Estación en vivo", 900, 1192)]
 
 FAQ_ALL = [
     ("¿Cuántas pizzas necesito?",
@@ -91,7 +96,7 @@ def head(title, desc, path, extra_ld):
         "description": "Carrito de pizzas a la piedra para eventos: matrimonios, eventos de empresa y cumpleaños en Santiago.",
         "servesCuisine": ["Pizza", "Comida italiana"], "priceRange": "$$",
         "url": SITE + "/", "telephone": "+" + TEL, "email": MAIL,
-        "image": SITE + "/img/hero2-2400.jpg", "logo": SITE + "/img/icon-512.png",
+        "image": SITE + "/img/e-hero.jpg", "logo": SITE + "/img/icon-512.png",
         "address": {"@type": "PostalAddress", "addressLocality": "Santiago", "addressRegion": "Región Metropolitana", "addressCountry": "CL"},
         "areaServed": [{"@type": "City", "name": c} for c in ["Lo Barnechea", "Las Condes", "Vitacura", "Providencia", "La Reina", "Ñuñoa", "Colina", "Huechuraba", "Santiago"]],
         "sameAs": [IG],
@@ -193,6 +198,17 @@ def quotes_html(qs):
     return (f'<div class="carousel" aria-label="Mensajes de clientes">'
             f'<div class="track" tabindex="0"><div class="rail">{one(False)}{one(True)}</div></div></div>')
 
+def clients_html():
+    names = "".join(f"<li>{e(n)}</li>" for n in CLIENTS)
+    pics = "".join(f'<figure>{pic(f, "Coliseo Pizzas en evento: " + c, w, h)}<figcaption>{e(c)}</figcaption></figure>' for f, c, w, h in EVENT_PICS)
+    return f"""<section class="band" id="clientes"><div class="wrap">
+  <p class="eyebrow">Eventos</p>
+  <h2>Empresas que han confiado en nosotros</h2>
+  <ul class="clients">{names}</ul>
+  <div class="evpics">{pics}</div>
+</div></section>
+"""
+
 def cta_html(msg=MSG):
     return f"""<section class="band dark cta" id="reserva"><div class="wrap">
   <h2>Reserva tu fecha</h2>
@@ -207,25 +223,22 @@ def write(path, content):
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, "w", encoding="utf-8").write(content)
 
-HERO_PIC = ('<picture class="bg"><source media="(max-width: 760px)" type="image/webp" srcset="/img/hero2-m.webp">'
-            '<source media="(max-width: 760px)" srcset="/img/hero2-m.jpg">'
-            '<source type="image/webp" srcset="/img/hero2-1200.webp 1200w, /img/hero2-2400.webp 2400w" sizes="100vw">'
-            '<img src="/img/hero2-1200.jpg" srcset="/img/hero2-1200.jpg 1200w, /img/hero2-2400.jpg 2400w" sizes="100vw" '
-            'alt="Pizzas a la piedra de Coliseo Pizzas" width="2400" height="1200" fetchpriority="high"></picture>')
+HERO_PIC = pic("e-hero", "Chef de Coliseo Pizzas preparando pizzas en la estación de un evento", 750, 880, cls="hp", lazy=False, sizes="(max-width: 760px) 100vw, 45vw")
 
 # ---------- Inicio ----------
 home_title = "Carrito de pizzas para eventos en Santiago | Coliseo Pizzas"
 home_desc = "Carrito de pizzas a la piedra para matrimonios, eventos de empresa y cumpleaños en Santiago. Pizzas preparadas al momento frente a tus invitados. Cotiza por WhatsApp."
 home = head(home_title, home_desc, "/", [faq_ld(FAQ_ALL)]) + nav() + f"""
-<section class="hero">{HERO_PIC}
-  <div class="wrap"><div class="txt">
+<section class="hero"><div class="wrap">
+  <div class="txt">
     <p class="eyebrow">Carrito de pizzas para eventos · Santiago</p>
     <h1>Pizzas a la piedra, preparadas al momento en tu evento</h1>
     <p class="sub">Llevamos los hornos y el equipo a matrimonios, eventos de empresa y cumpleaños. Tus invitados reciben cada pizza recién salida del horno.</p>
     <div class="ctas">{wbtn("Cotizar por WhatsApp", MSG, "hero")}<a class="btn ghost" href="#menu">Ver packs y menú</a></div>
     <ul class="facts"><li><b>+8</b> años en eventos</li><li><b>+200</b> eventos en 2025 y 2026</li><li><b>+2.500</b> pizzas en 2026</li></ul>
-  </div></div>
-</section>
+  </div>
+  {HERO_PIC}
+</div></section>
 
 <section class="band" id="como"><div class="wrap split">
   <div>
@@ -248,6 +261,7 @@ home = head(home_title, home_desc, "/", [faq_ld(FAQ_ALL)]) + nav() + f"""
   {packs_html()}
 </div></section>
 
+""" + clients_html() + f"""
 <section class="band sand"><div class="wrap">
   <p class="eyebrow">Clientes</p>
   <h2>Lo que nos escriben después del evento</h2>
@@ -283,8 +297,8 @@ EVENTS = {
         msg="Hola! Quiero cotizar el carrito de pizzas para mi matrimonio. Fecha: , comuna: , invitados: ",
         faq=[0, 4, 3, 5], q=0),
     "empresas": dict(
-        name="Eventos de empresa", img=("estacion2-800", 1352, 1078, [("estacion2-800", 800), ("estacion2-1400", 1352)]),
-        alt="Estación de pizzas de Coliseo con ingredientes frescos y hornos a la piedra",
+        name="Eventos de empresa", img=("e-tvnteam", 900, 784, None),
+        alt="Equipo de Coliseo Pizzas en un evento de TVN",
         title="Carrito de pizzas para eventos de empresa en Santiago | Coliseo Pizzas",
         desc="Carrito de pizzas a la piedra para fiestas de fin de año, aniversarios y eventos corporativos en Santiago. Pizzas preparadas al momento para tu equipo. Cotiza por WhatsApp.",
         h1="Carrito de pizzas para eventos de empresa",
