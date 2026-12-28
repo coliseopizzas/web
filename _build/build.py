@@ -39,10 +39,19 @@ SHOTS = [("p-romulo", "Rómulo"), ("p-neron", "Nerón"), ("p-vespaciano", "Vespa
 
 # Mensajes reales de clientes por Instagram (texto, nombre como aparece). Faltan los nombres de los mensajes de WhatsApp de 2026.
 QUOTES = [
+    ("Estuvo increíble. Exquisitas las pizzas y excelente servicio. De verdad se pasaron. Le di el dato a varias mamás que me preguntaron.", "Cliente · 2026"),
     ("Gracias por todo ayer, salieron increíbles. Los vamos a volver a contratar sin lugar a dudas.", "Francisco V."),
+    ("Excelente todo ayer. Increíbles las pizzas, muy ricas, y el servicio de lujo. Dejaron todo impecable y no pararon de salir pizzas. Súper recomendado.", "Cliente · 2026"),
+    ("¡La gente lo gozó! Me pidieron demasiado el dato. Las pizzas estuvieron increíbles y el servicio, 1.000.000/100.", "Cliente · 2026"),
     ("Se quedaron comentando después: buenísimas las pizzas. Discutieron mucho rato cómo hicieron para que las masas queden tan buenas.", "Beatriz"),
+    ("Muy agradecida de ustedes. El servicio fue excelente, 100% recomendado.", "Cliente · 2026"),
+    ("Salió todo genial el evento. Los chicos que llegaron, súper atentos, y entregaron un muy buen servicio.", "Cliente · 2026"),
     ("¡Espectaculares las pizzas! Muchas gracias.", "María S."),
+    ("Buenísimas las pizzas. Les pasé a todos el dato, ¡causaron sensación!", "Cliente · 2026"),
+    ("Muchísimas gracias. Un éxito: se acabaron todas las pizzas.", "Cliente · 2026"),
     ("Los conocí en una fiesta y me encantaron las pizzas. Deliciosas.", "Soledad B."),
+    ("Muchas gracias por todo ayer. 10/10 las pizzas.", "Cliente · 2026"),
+    ("Esperamos verlos pronto en otro evento. ¡Hasta mi suegro quedó contento!", "Cliente · 2026"),
 ]
 
 # Empresas atendidas (confirmadas por Ricardo o por boletas/historias) y fotos de eventos
