@@ -48,7 +48,7 @@ QUOTES = [
 # Empresas atendidas (confirmadas por Ricardo o por boletas/historias) y fotos de eventos
 CLIENTS = ["TVN", "Scotiabank", "Buk", "Universidad Católica", "Hotel W Santiago"]
 EVENT_PICS = [("e-tvnteam", "TVN", 900, 784), ("e-buk", "Buk · 100 pizzas en el MUT", 900, 536), ("e-w", "Hotel W Santiago", 450, 672),
-              ("e-tvn", "TVN · 100 pizzas", 750, 753), ("e-duo", "Nuestro equipo", 705, 746), ("e-table", "Estación en vivo", 900, 1192)]
+              ("e-night", "Evento nocturno", 750, 1013), ("e-duo", "Nuestro equipo", 705, 746), ("e-table", "Estación en vivo", 900, 1192)]
 
 FAQ_ALL = [
     ("¿Cuántas pizzas necesito?",
@@ -96,7 +96,7 @@ def head(title, desc, path, extra_ld):
         "description": "Carrito de pizzas a la piedra para eventos: matrimonios, eventos de empresa y cumpleaños en Santiago.",
         "servesCuisine": ["Pizza", "Comida italiana"], "priceRange": "$$",
         "url": SITE + "/", "telephone": "+" + TEL, "email": MAIL,
-        "image": SITE + "/img/e-night.jpg", "logo": SITE + "/img/icon-512.png",
+        "image": SITE + "/img/e-tvn.jpg", "logo": SITE + "/img/icon-512.png",
         "address": {"@type": "PostalAddress", "addressLocality": "Santiago", "addressRegion": "Región Metropolitana", "addressCountry": "CL"},
         "areaServed": [{"@type": "City", "name": c} for c in ["Lo Barnechea", "Las Condes", "Vitacura", "Providencia", "La Reina", "Ñuñoa", "Colina", "Huechuraba", "Santiago"]],
         "sameAs": [IG],
@@ -223,7 +223,7 @@ def write(path, content):
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, "w", encoding="utf-8").write(content)
 
-HERO_PIC = pic("e-night", "Chef de Coliseo Pizzas sirviendo pizzas recién hechas en un evento", 750, 1013, cls="hp", lazy=False, sizes="(max-width: 760px) 100vw, 45vw")
+HERO_PIC = pic("e-tvn", "Equipo de Coliseo Pizzas con su estación de pizzas en un evento de TVN", 750, 753, cls="hp", lazy=False, sizes="(max-width: 760px) 100vw, 45vw")
 
 # ---------- Inicio ----------
 home_title = "Carrito de pizzas para eventos en Santiago | Coliseo Pizzas"
