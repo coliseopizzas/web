@@ -46,7 +46,7 @@ QUOTES = [
 ]
 
 # Empresas atendidas (confirmadas por Ricardo o por boletas/historias) y fotos de eventos
-CLIENTS = [("tvn.svg", "TVN", 34), ("scotiabank.png", "Scotiabank", 32), ("buk.png", "Buk", 32), ("uc.png", "Pontificia Universidad Católica de Chile", 56), ("w-santiago.png", "W Santiago", 48), ("pellegrini.png", "Pellegrini & Rencoret Abogados", 34)]
+CLIENTS = [("tvn.svg", "TVN", 34), ("scotiabank.png", "Scotiabank", 32), ("buk.png", "Buk", 32), ("uc.png", "Pontificia Universidad Católica de Chile", 60), ("w-santiago.png", "W Santiago", 48), ("pellegrini.png", "Pellegrini & Rencoret Abogados", 34)]
 EVENT_PICS = [("e-tvnteam", "TVN", 900, 784), ("e-buk", "Buk · 100 pizzas en el MUT", 900, 536), ("e-w", "Hotel W Santiago", 450, 672),
               ("e-night", "Evento nocturno", 750, 1013), ("e-duo", "Nuestro equipo", 705, 746), ("estacion2-800", "Estación lista para el evento", 800, 638)]
 
@@ -96,7 +96,7 @@ def head(title, desc, path, extra_ld):
         "description": "Carrito de pizzas a la piedra para eventos: matrimonios, eventos de empresa y cumpleaños en Santiago.",
         "servesCuisine": ["Pizza", "Comida italiana"], "priceRange": "$$",
         "url": SITE + "/", "telephone": "+" + TEL, "email": MAIL,
-        "image": SITE + "/img/e-tvn.jpg", "logo": SITE + "/img/icon-512.png",
+        "image": SITE + "/img/e-hero-1350.jpg", "logo": SITE + "/img/icon-512.png",
         "address": {"@type": "PostalAddress", "addressLocality": "Santiago", "addressRegion": "Región Metropolitana", "addressCountry": "CL"},
         "areaServed": [{"@type": "City", "name": c} for c in ["Lo Barnechea", "Las Condes", "Vitacura", "Providencia", "La Reina", "Ñuñoa", "Colina", "Huechuraba", "Santiago"]],
         "sameAs": [IG],
@@ -199,7 +199,7 @@ def quotes_html(qs):
             f'<div class="track" tabindex="0"><div class="rail">{one(False)}{one(True)}</div></div></div>')
 
 def clients_html():
-    names = "".join(f'<li><img src="/img/logos/{f}" alt="{e(n)}" style="height:{h}px" loading="lazy"></li>' for f, n, h in CLIENTS)
+    names = "".join(f'<li><img src="/img/logos/{f}" alt="{e(n)}" style="height:{h}px" loading="lazy"></li>' for f, n, h in CLIENTS) + '<li class="more">y muchas más</li>'
     pics = "".join(f'<figure>{pic(f, "Coliseo Pizzas en evento: " + c, w, h)}<figcaption>{e(c)}</figcaption></figure>' for f, c, w, h in EVENT_PICS)
     return f"""<section class="band" id="clientes"><div class="wrap">
   <p class="eyebrow">Eventos</p>
@@ -223,7 +223,7 @@ def write(path, content):
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, "w", encoding="utf-8").write(content)
 
-HERO_PIC = pic("e-tvn", "Equipo de Coliseo Pizzas con su estación de pizzas en un evento de TVN", 750, 753, cls="hp", lazy=False, sizes="(max-width: 760px) 100vw, 45vw")
+HERO_PIC = pic("e-hero-800", "Equipo de Coliseo Pizzas con su estación de pizzas en un evento de TVN", 1350, 1550, cls="hp", lazy=False, sizes="(max-width: 760px) 100vw, 45vw", srcset=[("e-hero-800", 800), ("e-hero-1350", 1350)])
 
 # ---------- Inicio ----------
 home_title = "Carrito de pizzas para eventos en Santiago | Coliseo Pizzas"
