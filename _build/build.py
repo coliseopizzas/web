@@ -46,7 +46,7 @@ QUOTES = [
 ]
 
 # Empresas atendidas (confirmadas por Ricardo o por boletas/historias) y fotos de eventos
-CLIENTS = ["TVN", "Scotiabank", "Buk", "Universidad Católica", "Hotel W Santiago"]
+CLIENTS = [("tvn.svg", "TVN", 34), ("scotiabank.png", "Scotiabank", 32), ("buk.png", "Buk", 32), ("uc.png", "Pontificia Universidad Católica de Chile", 56), ("w-santiago.png", "W Santiago", 48), ("pellegrini.png", "Pellegrini & Rencoret Abogados", 34)]
 EVENT_PICS = [("e-tvnteam", "TVN", 900, 784), ("e-buk", "Buk · 100 pizzas en el MUT", 900, 536), ("e-w", "Hotel W Santiago", 450, 672),
               ("e-night", "Evento nocturno", 750, 1013), ("e-duo", "Nuestro equipo", 705, 746), ("estacion2-800", "Estación lista para el evento", 800, 638)]
 
@@ -199,7 +199,7 @@ def quotes_html(qs):
             f'<div class="track" tabindex="0"><div class="rail">{one(False)}{one(True)}</div></div></div>')
 
 def clients_html():
-    names = "".join(f"<li>{e(n)}</li>" for n in CLIENTS)
+    names = "".join(f'<li><img src="/img/logos/{f}" alt="{e(n)}" style="height:{h}px" loading="lazy"></li>' for f, n, h in CLIENTS)
     pics = "".join(f'<figure>{pic(f, "Coliseo Pizzas en evento: " + c, w, h)}<figcaption>{e(c)}</figcaption></figure>' for f, c, w, h in EVENT_PICS)
     return f"""<section class="band" id="clientes"><div class="wrap">
   <p class="eyebrow">Eventos</p>
