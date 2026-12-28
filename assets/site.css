@@ -72,6 +72,7 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid #e045
 @media(max-width:760px){.evpics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.clients{justify-content:center;gap:8px 22px}}
 
 /* cómo funciona */
+.vid video{display:block;width:100%;max-width:380px;margin-inline:auto;aspect-ratio:4/5;object-fit:cover;border-radius:22px;background:#211d1b;box-shadow:0 20px 50px rgba(0,0,0,.18)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
 .ph img{border-radius:20px;width:100%;aspect-ratio:5/4;object-fit:cover}
 .ph.round img{border-radius:20px;aspect-ratio:1;background:var(--dark)}

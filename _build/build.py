@@ -48,7 +48,7 @@ QUOTES = [
 # Empresas atendidas (confirmadas por Ricardo o por boletas/historias) y fotos de eventos
 CLIENTS = ["TVN", "Scotiabank", "Buk", "Universidad Católica", "Hotel W Santiago"]
 EVENT_PICS = [("e-tvnteam", "TVN", 900, 784), ("e-buk", "Buk · 100 pizzas en el MUT", 900, 536), ("e-w", "Hotel W Santiago", 450, 672),
-              ("e-night", "Evento nocturno", 750, 1013), ("e-duo", "Nuestro equipo", 705, 746), ("e-table", "Estación en vivo", 900, 1192)]
+              ("e-night", "Evento nocturno", 750, 1013), ("e-duo", "Nuestro equipo", 705, 746), ("estacion2-800", "Estación lista para el evento", 800, 638)]
 
 FAQ_ALL = [
     ("¿Cuántas pizzas necesito?",
@@ -250,7 +250,7 @@ home = head(home_title, home_desc, "/", [faq_ld(FAQ_ALL)]) + nav() + f"""
       <li><b>3</b><div><h3>Cocinamos en vivo</h3><p>Llegamos con los hornos, las mesas y los ingredientes, y servimos durante el evento.</p></div></li>
     </ol>
   </div>
-  {pic("estacion2-800", "Estación de Coliseo Pizzas con ingredientes y hornos a la piedra", 1352, 1078, cls="ph", sizes="(max-width: 860px) 100vw, 50vw", srcset=[("estacion2-800", 800), ("estacion2-1400", 1352)])}
+  <div class="vid"><video autoplay muted loop playsinline preload="metadata" poster="/media/coliseo-en-vivo.jpg" width="720" height="900" aria-label="Video: así preparamos las pizzas en vivo"><source src="/media/coliseo-en-vivo.mp4" type="video/mp4"></video></div>
 </div></section>
 
 <section class="band dark" id="menu"><div class="wrap">
