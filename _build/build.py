@@ -15,6 +15,8 @@ IG = "https://www.instagram.com/coliseo.pizzas/"
 MAIL = "coliseo.pizzas@gmail.com"
 GTM = "GTM-NR7T48XD"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import hashlib
+VER = hashlib.md5(b"".join(open(os.path.join(ROOT, "assets", f), "rb").read() for f in ("site.css", "site.js"))).hexdigest()[:8]
 
 # nombre, ingredientes (además de salsa de tomate y mozzarella), pack mínimo (1 Monarquía, 2 República, 3 Imperio), vegetariana
 PIZZAS = [
@@ -33,7 +35,7 @@ PACKS = [
     ("Imperio", 3, "El menú completo: las 20 variedades."),
 ]
 # fotos de pizzas (archivo, nombre de la pizza)
-SHOTS = [("p-neron", "Nerón"), ("p-vespaciano", "Vespaciano"), ("p-tito", "Tito"), ("p-servio", "Servio"), ("p-cristiano", "Cristiano")]
+SHOTS = [("p-neron", "Nerón"), ("p-vespaciano", "Vespaciano"), ("p-tito", "Tito"), ("p-servio", "Servio")]
 
 # Mensajes reales de clientes por Instagram (texto, nombre como aparece). Faltan los nombres de los mensajes de WhatsApp de 2026.
 QUOTES = [
@@ -122,7 +124,7 @@ def head(title, desc, path, extra_ld):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v={VER}">
 {ld}
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM}');</script>
 </head>
@@ -156,7 +158,7 @@ def foot():
   </ul></div>
 </div></footer>
 <a class="fab" href="{e(wa(MSG))}" target="_blank" rel="noopener" data-loc="flotante" aria-label="Escribir por WhatsApp">{WA_SVG.replace('wa-ico','')}</a>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v={VER}" defer></script>
 </body>
 </html>
 """
@@ -189,7 +191,7 @@ def quotes_html(qs):
     one = lambda hidden: "".join(
         f'<figure class="q"{" aria-hidden=true" if hidden else ""}><blockquote>“{e(q)}”</blockquote><figcaption>{e(n)}</figcaption></figure>' for q, n in qs)
     return (f'<div class="carousel" aria-label="Mensajes de clientes">'
-            f'<div class="track" tabindex="0">{one(False)}{one(True)}</div></div>')
+            f'<div class="track" tabindex="0"><div class="rail">{one(False)}{one(True)}</div></div></div>')
 
 def cta_html(msg=MSG):
     return f"""<section class="band dark cta" id="reserva"><div class="wrap">
@@ -241,7 +243,7 @@ home = head(home_title, home_desc, "/", [faq_ld(FAQ_ALL)]) + nav() + f"""
 <section class="band dark" id="menu"><div class="wrap">
   <p class="eyebrow">Packs y menú</p>
   <h2>Elige tu pack</h2>
-  <p class="lead">Cada pack define qué pizzas puedes elegir. Recomendamos 1 pizza cada 3 personas para picotear, o 1 cada 2 si es el plato principal.</p>
+  <p class="lead">Cada pack define qué pizzas puedes elegir.</p>
   {shots_html()}
   {packs_html()}
 </div></section>
@@ -291,8 +293,8 @@ EVENTS = {
         msg="Hola! Quiero cotizar el carrito de pizzas para un evento de empresa. Fecha: , comuna: , personas: ",
         faq=[0, 1, 2, 5], q=1),
     "cumpleanos": dict(
-        name="Cumpleaños", img=("p-cristiano", 600, 600, None), dark=True,
-        alt="Pizza Cristiano de huevo frito y tocino de Coliseo Pizzas",
+        name="Cumpleaños", img=("p-palta", 600, 600, None), dark=True,
+        alt="Pizza a la piedra con tomate, palta y pesto de Coliseo Pizzas",
         title="Carrito de pizzas para cumpleaños en Santiago | Coliseo Pizzas",
         desc="Carrito de pizzas a la piedra para cumpleaños y celebraciones en tu casa. Pizzas preparadas al momento en Lo Barnechea, Las Condes, Vitacura, Chicureo y más. Cotiza por WhatsApp.",
         h1="Carrito de pizzas para cumpleaños",
